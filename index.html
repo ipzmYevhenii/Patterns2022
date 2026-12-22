@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment System Simulator | Patterns2022</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><div class="mark" aria-hidden="true">P</div><div><strong>Payment Lab</strong><small>Patterns2022</small></div></div>
+    <span class="sandbox"><span></span> Sandbox · без реальних платежів</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">Лабораторна робота №4</p><h1>Симулятор платежів</h1><p class="sub">Створення, перевірка та симуляція запиту з використанням п’яти породжуючих патернів.</p></div>
+      <button class="secondary" id="sample" type="button">Завантажити приклад</button>
+    </section>
+    <div class="workspace">
+      <section class="panel request">
+        <div class="panel-head"><div><h2>Платіжний запит</h2><p>Налаштування тестової транзакції</p></div><span class="step-icon">↗</span></div>
+        <form id="payment-form">
+          <div class="fields">
+            <label>Сума<input id="amount" type="number" min="0.01" max="10000" step="0.01" required value="125.50"></label>
+            <label>Валюта<select id="currency"><option>EUR</option><option>USD</option><option>UAH</option></select></label>
+            <label>Метод оплати<select id="method"><option value="card">Картка</option><option value="crypto">Криптовалюта</option></select></label>
+            <label>Провайдер<select id="provider"><option value="atlas">Atlas (до 5 000)</option><option value="nova">Nova (до 2 000)</option></select></label>
+            <label class="wide">Reference<input id="reference" value="DEMO-001" maxlength="32" pattern="[A-Za-z0-9_\-]{1,32}" required></label>
+            <label class="wide">Сценарій<select id="scenario"><option value="approved">Успішна авторизація</option><option value="declined">Відмова провайдера</option></select></label>
+          </div>
+          <p id="error" class="error" role="alert" hidden></p>
+          <div class="actions"><button class="primary" type="submit">Симулювати платіж <span>→</span></button><button class="secondary" id="clone" type="button" disabled>Клонувати шаблон</button></div>
+        </form>
+      </section>
+      <section class="panel result" aria-live="polite">
+        <div class="panel-head"><div><h2>Результат</h2><p>Віртуальна відповідь провайдера</p></div><span id="status" class="status neutral">Очікує запиту</span></div>
+        <div class="amount-result" id="result-amount">—</div>
+        <div class="receipt">
+          <div><span>Провайдер</span><strong id="result-provider">—</strong></div>
+          <div><span>Платіжний канал</span><strong id="result-rail">—</strong></div>
+          <div><span>Reference</span><strong id="result-ref">—</strong></div>
+          <div><span>Причина</span><strong id="result-reason">—</strong></div>
+        </div>
+        <div class="note"><span class="dot"></span><span>Лише симуляція. Дані не передаються зовнішнім сервісам.</span></div>
+      </section>
+    </div>
+    <section class="panel trace">
+      <div class="panel-head"><div><h2>Патерни проєктування</h2><p>Послідовність створення об’єктів під час обробки запиту</p></div><span id="trace-count" class="counter">0 / 5</span></div>
+      <ol id="trace-list">
+        <li><span class="number">1</span><div><strong>Singleton</strong><small>Єдиний екземпляр конфігурації</small></div><span class="trace-check">—</span></li>
+        <li><span class="number">2</span><div><strong>Prototype</strong><small>Незалежне клонування шаблону</small></div><span class="trace-check">—</span></li>
+        <li><span class="number">3</span><div><strong>Builder</strong><small>Формування та перевірка запиту</small></div><span class="trace-check">—</span></li>
+        <li><span class="number">4</span><div><strong>Factory Method</strong><small>Вибір процесора за методом оплати</small></div><span class="trace-check">—</span></li>
+        <li><span class="number">5</span><div><strong>Abstract Factory</strong><small>Створення сімейства компонентів провайдера</small></div><span class="trace-check">—</span></li>
+      </ol>
+    </section>
+    <section class="panel history">
+      <div class="panel-head"><div><h2>Історія симуляцій</h2><p>Результати поточної сесії</p></div><button class="secondary compact" id="clear" type="button">Очистити</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Reference</th><th>Метод</th><th>Провайдер</th><th>Сума</th><th>Статус</th></tr></thead><tbody id="history-body"><tr><td colspan="5" class="empty">Запустіть першу симуляцію.</td></tr></tbody></table></div>
+    </section>
+  </main>
+  <footer>Двуреченський Євгеній Анатолійович · ІПЗм-26-1</footer>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
